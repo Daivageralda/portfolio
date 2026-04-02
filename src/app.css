@@ -1,0 +1,112 @@
+:root {
+  /* Color Palette */
+  --color-acid: #CAFF33;
+  --color-ink: #0D0D0D;
+  --color-chalk: #F5F0E8;
+  --color-electric: #1A1AFF;
+  --color-bone: #E8E0D0;
+  --color-rust: #FF3D2E;
+  --color-fog: #C8C4BC;
+  --color-white: #FFFFFF;
+
+  /* Shadow & Border Tokens */
+  --shadow-card: 4px 4px 0 var(--color-ink);
+  --shadow-card-hover: 8px 8px 0 var(--color-ink);
+  --border-card: 2px solid var(--color-ink);
+  --radius: 4px;
+
+  /* Font Tokens */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-chalk);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Bento Grid System */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Responsive Grid */
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+}
+
+/* Card Base */
+.card {
+  background-color: var(--color-white);
+  border: var(--border-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  overflow: hidden;
+  position: relative;
+}
+
+.card[data-interactive]:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-card-hover);
+  cursor: pointer;
+}
+
+/* Typography Utilities */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-acid);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease-out;
+  display: none; /* Hidden by default, shown on desktop */
+}
+
+@media (pointer: fine) {
+  .custom-cursor {
+    display: block;
+  }
+}

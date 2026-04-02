@@ -1,0 +1,35 @@
+
+> portofolio@0.0.1 build
+> vite build
+
+vite v7.3.1 building ssr environment for production...
+transforming...
+7:05:16 PM [vite-plugin-svelte] src/lib/components/Hero.svelte:296:4 Unused CSS selector ".navbar-spacer"
+https://svelte.dev/e/css_unused_selector
+294: 
+295:   @media (max-width: 640px) {
+296:     .navbar-spacer { height: 80px; }
+                       ^
+297:     .hero-main { grid-column: span 1; padding: 32px; }
+298:     .avatar-card, .availability-card { grid-column: span 1; }
+✓ 3845 modules transformed.
+✗ Build failed in 5.30s
+error during build:
+src/lib/components/Contact.svelte (2:11): "Github" is not exported by "node_modules/lucide-svelte/dist/lucide-svelte.js", imported by "src/lib/components/Contact.svelte".
+file: /Users/daivageralda/Documents/bisnis/external-project/portofolio/src/lib/components/Contact.svelte:2:11
+
+1: <script>
+2:   import { Github, Linkedin, Twitter, Mail, Send } from 'lucide-svelte';
+              ^
+3:   import { reveal } from '$lib/actions/reveal';
+
+    at getRollupError (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/parseAst.js:406:41)
+    at error (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/parseAst.js:402:42)
+    at Module.error (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:17380:16)
+    at Module.traceVariable (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:17813:29)
+    at ModuleScope.findVariable (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:15403:39)
+    at FunctionScope.findVariable (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:5676:38)
+    at FunctionBodyScope.findVariable (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:5676:38)
+    at Identifier.bind (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:5450:40)
+    at CallExpression.bind (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:2832:23)
+    at CallExpression.bind (file:///Users/daivageralda/Documents/bisnis/external-project/portofolio/node_modules/rollup/dist/es/shared/node-entry.js:12512:15)
