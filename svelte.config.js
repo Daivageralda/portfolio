@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-vercel';
 import { relative, sep } from 'node:path';
 
 /** @type {import('@sveltejs/kit').Config} */
@@ -13,15 +13,9 @@ const config = {
 			return isExternalLibrary ? undefined : true;
 		}
 	},
-	kit: {
-		adapter: adapter({
-			pages: 'build',
-			assets: 'build',
-			fallback: null,
-			precompress: false,
-			strict: true
-		})
-	}
+  kit: {
+    adapter: adapter()
+  }
 };
 
 export default config;
