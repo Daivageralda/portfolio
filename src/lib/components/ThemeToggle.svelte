@@ -25,9 +25,6 @@
     border: var(--border-width) solid var(--border-color);
     width: 48px;
     height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     cursor: pointer;
     box-shadow: 3px 3px 0 var(--shadow-color);
     transition: all 0.12s ease-out;
