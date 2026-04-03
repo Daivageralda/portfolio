@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { Menu, X, ArrowRight } from 'lucide-svelte';
   import { fade, fly } from 'svelte/transition';
+  import ThemeToggle from './ThemeToggle.svelte';
 
   let isScrolled = $state(false);
   let isMobileMenuOpen = $state(false);
@@ -40,18 +41,22 @@
       {#each navLinks as link}
         <a href={link.href} class="nav-link">{link.name}</a>
       {/each}
+      <ThemeToggle />
       <button class="cta-button">
         HIRE ME <ArrowRight size={18} />
       </button>
     </div>
 
-    <button class="menu-toggle" onclick={toggleMenu} aria-label="Toggle menu">
-      {#if isMobileMenuOpen}
-        <X size={24} />
-      {:else}
-        <Menu size={24} />
-      {/if}
-    </button>
+    <div class="mobile-controls">
+      <ThemeToggle />
+      <button class="menu-toggle" onclick={toggleMenu} aria-label="Toggle menu">
+        {#if isMobileMenuOpen}
+          <X size={24} />
+        {:else}
+          <Menu size={24} />
+        {/if}
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -83,9 +88,9 @@
   }
 
   .navbar.scrolled {
-    background-color: var(--color-ink);
-    color: var(--color-white);
-    border-bottom: 2px solid var(--color-acid);
+    background-color: var(--bg);
+    color: var(--fg);
+    border-bottom: var(--border-width) solid var(--border-color);
   }
 
   .nav-container {
@@ -106,7 +111,7 @@
   }
 
   .logo span {
-    color: var(--color-acid);
+    color: var(--accent);
     font-weight: 800;
   }
 
@@ -119,6 +124,18 @@
   @media (max-width: 768px) {
     .desktop-links {
       display: none;
+    }
+  }
+
+  .mobile-controls {
+    display: none;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-controls {
+      display: flex;
     }
   }
 
@@ -140,7 +157,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: var(--color-acid);
+    background-color: var(--accent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
@@ -151,9 +168,9 @@
   }
 
   .cta-button {
-    background-color: var(--color-acid);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ink);
+    background-color: var(--primary);
+    color: var(--primary-fg);
+    border: var(--border-width) solid var(--border-color);
     padding: 10px 20px;
     font-family: var(--font-mono);
     font-weight: 600;
@@ -161,37 +178,24 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow: 4px 4px 0 var(--shadow-color);
     transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
     cursor: pointer;
   }
 
   .cta-button:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--color-ink);
-  }
-
-  .navbar.scrolled .cta-button {
-    border-color: var(--color-white);
-    box-shadow: 4px 4px 0 var(--color-white);
-  }
-
-  .navbar.scrolled .cta-button:hover {
-    box-shadow: 6px 6px 0 var(--color-white);
+    box-shadow: 6px 6px 0 var(--shadow-color);
   }
 
   .menu-toggle {
-    display: none;
     background: none;
     border: none;
     color: inherit;
     cursor: pointer;
-  }
-
-  @media (max-width: 768px) {
-    .menu-toggle {
-      display: block;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .mobile-overlay {
@@ -200,7 +204,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--color-ink);
+    background-color: var(--bg);
     z-index: 999;
     display: flex;
     align-items: center;
@@ -218,20 +222,18 @@
     font-family: var(--font-display);
     font-size: 3rem;
     font-weight: 800;
-    color: var(--color-white);
+    color: var(--fg);
     text-decoration: none;
     text-transform: uppercase;
   }
 
   .mobile-link:hover {
-    color: var(--color-acid);
+    color: var(--accent);
   }
 
   .mobile-cta {
     margin-top: 16px;
     font-size: 1.25rem;
     padding: 16px 32px;
-    box-shadow: 6px 6px 0 var(--color-white);
-    border-color: var(--color-white);
   }
 </style>

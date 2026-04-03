@@ -32,10 +32,11 @@
 
 <style>
   .footer {
-    background-color: var(--color-ink);
-    color: var(--color-white);
+    background-color: var(--fg);
+    color: var(--bg);
     padding: 80px 24px 40px;
-    border-top: 4px solid var(--color-acid);
+    border-top: 4px solid var(--accent);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
   .footer-container {
@@ -48,20 +49,20 @@
     justify-content: space-between;
     align-items: flex-start;
     padding-bottom: 64px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
   }
 
   .logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
-  .logo span { color: var(--color-acid); }
+  .logo span { color: var(--accent); }
   .tagline { font-size: 0.75rem; opacity: 0.6; }
 
   .footer-nav { display: flex; gap: 32px; }
   .footer-nav a { text-decoration: none; color: inherit; font-size: 0.875rem; font-weight: 700; transition: color 0.3s ease; }
-  .footer-nav a:hover { color: var(--color-acid); }
+  .footer-nav a:hover { color: var(--accent); }
 
   .footer-social { display: flex; gap: 24px; }
   .footer-social a { color: inherit; transition: transform 0.3s ease, color 0.3s ease; }
-  .footer-social a:hover { color: var(--color-acid); transform: translateY(-4px); }
+  .footer-social a:hover { color: var(--accent); transform: translateY(-4px); }
 
   .footer-bottom {
     padding-top: 32px;
@@ -71,7 +72,7 @@
     opacity: 0.5;
   }
 
-  .heart { color: var(--color-rust); opacity: 1; display: inline-block; animation: beat 1s infinite alternate; }
+  .heart { color: var(--accent-alt); opacity: 1; display: inline-block; animation: beat 1s infinite alternate; }
 
   @keyframes beat { from { transform: scale(1); } to { transform: scale(1.2); } }
 

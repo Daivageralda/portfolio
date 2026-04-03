@@ -97,14 +97,15 @@
   .hero-main {
     grid-column: span 8;
     grid-row: span 2;
-    background-color: var(--color-electric);
-    color: var(--color-white);
+    background-color: var(--primary);
+    color: var(--primary-fg);
     padding: 64px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     position: relative;
     overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .hero-content {
@@ -113,7 +114,7 @@
   }
 
   .tagline {
-    color: var(--color-acid);
+    color: var(--accent);
     font-size: 0.875rem;
     margin-bottom: 24px;
     letter-spacing: 0.1em;
@@ -126,7 +127,7 @@
   }
 
   .outline {
-    -webkit-text-stroke: 2px var(--color-white);
+    -webkit-text-stroke: 2px var(--primary-fg);
     color: transparent;
   }
 
@@ -148,51 +149,53 @@
   }
 
   .btn-primary {
-    background-color: var(--color-white);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ink);
-    box-shadow: 4px 4px 0 var(--color-ink);
+    background-color: var(--bg);
+    color: var(--fg);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
   }
 
   .btn-primary:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 7px 7px 0 var(--color-ink);
+    box-shadow: 7px 7px 0 var(--shadow-color);
   }
 
   .btn-ghost {
     background-color: transparent;
-    color: var(--color-white);
-    border: 2px solid var(--color-white);
+    color: var(--primary-fg);
+    border: var(--border-width) solid var(--primary-fg);
   }
 
   .btn-ghost:hover {
-    background-color: var(--color-white);
-    color: var(--color-ink);
+    background-color: var(--primary-fg);
+    color: var(--primary);
   }
 
   /* Parallax Tags */
   .floating-tag {
     position: absolute;
     padding: 8px 16px;
-    background-color: var(--color-acid);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ink);
+    background-color: var(--accent);
+    color: #000; /* Usually black text on vibrant tags for Neo-Brutalism */
+    border: var(--border-width) solid var(--border-color);
     font-size: 0.75rem;
     white-space: nowrap;
-    box-shadow: 3px 3px 0 var(--color-ink);
+    box-shadow: 3px 3px 0 var(--shadow-color);
     z-index: 5;
     pointer-events: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   /* Avatar Card */
   .avatar-card {
     grid-column: span 4;
     grid-row: span 1;
-    background-color: var(--color-chalk);
+    background-color: var(--card-bg);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 40px;
+    transition: background-color 0.3s ease;
   }
 
   .avatar-container {
@@ -206,7 +209,7 @@
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 4px solid var(--color-ink);
+    border: var(--border-width) solid var(--border-color);
   }
 
   .status-pill {
@@ -214,16 +217,16 @@
     bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: var(--color-white);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ink);
+    background-color: var(--card-bg);
+    color: var(--fg);
+    border: var(--border-width) solid var(--border-color);
     padding: 6px 12px;
     font-size: 0.625rem;
     white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 3px 3px 0 var(--color-ink);
+    box-shadow: 3px 3px 0 var(--shadow-color);
   }
 
   .dot {
@@ -243,11 +246,12 @@
   .availability-card {
     grid-column: span 4;
     grid-row: span 1;
-    background-color: var(--color-acid);
+    background-color: var(--accent);
     padding: 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    transition: background-color 0.3s ease;
   }
 
   .availability-content {
@@ -258,13 +262,13 @@
 
   .label {
     font-size: 0.75rem;
-    color: var(--color-ink);
+    color: #000;
     opacity: 0.8;
   }
 
   .year-stat {
     font-size: 4rem;
-    color: var(--color-ink);
+    color: #000;
     line-height: 1;
   }
 
@@ -273,7 +277,7 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--color-ink);
+    color: #000;
     text-decoration: none;
     display: flex;
     align-items: center;

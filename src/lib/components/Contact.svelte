@@ -83,51 +83,53 @@
   /* Contact Hero */
   .contact-hero {
     grid-column: span 8;
-    background-color: var(--color-electric);
-    color: var(--color-white);
+    background-color: var(--primary);
+    color: var(--primary-fg);
     padding: 64px;
     display: flex;
     align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h2 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; }
-  .outline { -webkit-text-stroke: 2px var(--color-white); color: transparent; }
+  .outline { -webkit-text-stroke: 2px var(--primary-fg); color: transparent; }
 
   /* Email Card */
   .email-card {
     grid-column: span 4;
-    background-color: var(--color-acid);
-    color: var(--color-ink);
+    background-color: var(--accent);
+    color: #000;
     padding: 40px;
     cursor: copy;
-    border: 2px solid var(--color-ink);
+    border: var(--border-width) solid var(--border-color);
     text-align: left;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
   .email-content { display: flex; flex-direction: column; gap: 16px; position: relative; }
   .email-text { font-size: 1rem; font-weight: 700; }
-  .toast { position: absolute; top: 0; right: 0; background-color: var(--color-ink); color: var(--color-white); padding: 4px 8px; font-size: 0.625rem; }
+  .toast { position: absolute; top: 0; right: 0; background-color: var(--fg); color: var(--bg); padding: 4px 8px; font-size: 0.625rem; }
 
   /* Social Card */
-  .social-card { grid-column: span 4; background-color: var(--color-ink); padding: 32px; }
+  .social-card { grid-column: span 4; background-color: var(--fg); padding: 32px; transition: background-color 0.3s ease; }
   .social-links { display: flex; flex-direction: column; gap: 16px; }
-  .social-pill { background-color: var(--color-white); color: var(--color-ink); text-decoration: none; padding: 12px; display: flex; align-items: center; gap: 12px; font-size: 0.75rem; font-weight: 700; border: 2px solid var(--color-white); }
-  .social-pill:hover { background-color: var(--color-acid); border-color: var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); transform: translate(-4px, -4px); }
+  .social-pill { background-color: var(--bg); color: var(--fg); text-decoration: none; padding: 12px; display: flex; align-items: center; gap: 12px; font-size: 0.75rem; font-weight: 700; border: var(--border-width) solid var(--bg); transition: all 0.3s ease; }
+  .social-pill:hover { background-color: var(--accent); color: #000; border-color: var(--border-color); box-shadow: 4px 4px 0 var(--border-color); transform: translate(-4px, -4px); }
 
   /* Form Card */
-  .form-card { grid-column: span 8; grid-row: span 2; background-color: var(--color-chalk); padding: 48px; }
+  .form-card { grid-column: span 8; grid-row: span 2; background-color: var(--card-bg); padding: 48px; transition: background-color 0.3s ease; }
   .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .input-group { display: flex; flex-direction: column; gap: 12px; }
   .input-group.full-width { grid-column: span 2; }
   label { font-size: 0.75rem; font-weight: 700; }
-  input, textarea { background-color: transparent; border: 2px solid var(--color-ink); padding: 16px; font-family: var(--font-body); font-size: 1rem; }
-  input:focus, textarea:focus { outline: none; background-color: var(--color-white); box-shadow: 4px 4px 0 var(--color-ink); }
-  .submit-btn { grid-column: span 2; background-color: var(--color-acid); color: var(--color-ink); border: 2px solid var(--color-ink); padding: 20px; font-family: var(--font-mono); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 6px 6px 0 var(--color-ink); cursor: pointer; transition: all 0.1s ease; }
-  .submit-btn:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--color-ink); }
-  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--color-ink); }
+  input, textarea { background-color: transparent; border: var(--border-width) solid var(--border-color); padding: 16px; font-family: var(--font-body); font-size: 1rem; color: var(--fg); transition: all 0.3s ease; }
+  input:focus, textarea:focus { outline: none; background-color: var(--bg); box-shadow: 4px 4px 0 var(--shadow-color); }
+  .submit-btn { grid-column: span 2; background-color: var(--accent); color: #000; border: var(--border-width) solid var(--border-color); padding: 20px; font-family: var(--font-mono); font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 6px 6px 0 var(--shadow-color); cursor: pointer; transition: all 0.2s ease; }
+  .submit-btn:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0 var(--shadow-color); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--shadow-color); }
 
   .success-state { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px; animation: scaleIn 0.3s ease; }
-  .btn-reset { background: none; border-bottom: 2px solid var(--color-ink); padding: 4px; cursor: pointer; }
+  .btn-reset { background: none; border: none; border-bottom: 2px solid var(--border-color); padding: 4px; cursor: pointer; color: var(--fg); }
 
   @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 

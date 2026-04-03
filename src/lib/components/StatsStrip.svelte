@@ -78,10 +78,11 @@
 
   .stats-card {
     grid-column: span 12;
-    background-color: var(--color-ink);
-    color: var(--color-white);
+    background-color: var(--fg);
+    color: var(--bg);
     padding: 64px;
-    border-color: var(--color-acid);
+    border: var(--border-width) solid var(--accent);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
   .stats-grid {
@@ -102,12 +103,13 @@
     font-size: clamp(3rem, 6vw, 5rem);
     line-height: 1;
     margin-bottom: 8px;
-    color: var(--color-acid);
+    color: var(--accent);
+    transition: color 0.3s ease;
   }
 
   .stat-label {
     font-size: 0.75rem;
-    color: var(--color-fog);
+    opacity: 0.7;
     letter-spacing: 0.1em;
   }
 

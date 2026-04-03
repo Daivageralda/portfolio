@@ -81,8 +81,9 @@
     justify-content: space-between;
     align-items: flex-end;
     padding: 24px 0;
-    border-bottom: 4px solid var(--color-ink);
+    border-bottom: 4px solid var(--border-color);
     margin-bottom: 32px;
+    transition: border-color 0.3s ease;
   }
 
   h2 {
@@ -91,15 +92,17 @@
   }
 
   .outline-dark {
-    -webkit-text-stroke: 1.5px var(--color-ink);
+    -webkit-text-stroke: 1.5px var(--border-color);
     color: transparent;
+    transition: -webkit-text-stroke 0.3s ease;
   }
 
   .year-tag {
-    background-color: var(--color-ink);
-    color: var(--color-white);
+    background-color: var(--fg);
+    color: var(--bg);
     padding: 8px 16px;
     font-size: 0.75rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   /* Grid Layout Classes */
@@ -109,7 +112,8 @@
   /* Project Card */
   .project-card {
     position: relative;
-    background-color: var(--color-fog);
+    background-color: var(--card-bg);
+    transition: background-color 0.3s ease;
   }
 
   .project-img {
@@ -129,14 +133,14 @@
     left: 0;
     width: 100%;
     padding: 32px;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-    color: var(--color-white);
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    color: #FFFFFF;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .project-card:hover .project-overlay {
@@ -145,29 +149,31 @@
   }
 
   .arrow-btn {
-    background-color: var(--color-acid);
-    color: var(--color-ink);
+    background-color: var(--accent);
+    color: #000;
     width: 54px;
     height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--color-ink);
-    box-shadow: 4px 4px 0 var(--color-ink);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    transition: all 0.3s ease;
   }
 
   /* Meta Card */
   .meta-card {
-    background-color: var(--color-bone);
+    background-color: var(--card-bg);
     padding: 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: background-color 0.3s ease;
   }
 
   .role-tag {
     font-size: 0.625rem;
-    color: var(--color-ink);
+    color: var(--fg);
     opacity: 0.6;
     letter-spacing: 0.1em;
   }
@@ -185,10 +191,11 @@
 
   /* Tech Card */
   .tech-card {
-    background-color: var(--color-chalk);
+    background-color: var(--card-bg);
     padding: 24px;
     display: flex;
     align-items: center;
+    transition: background-color 0.3s ease;
   }
 
   .tech-grid {
@@ -200,9 +207,11 @@
   .tech-pill {
     padding: 6px 12px;
     font-size: 0.625rem;
-    border: 1.5px solid var(--color-ink);
+    border: 1.5px solid var(--border-color);
     border-radius: 20px;
-    background-color: var(--color-white);
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: all 0.3s ease;
   }
 
   @media (max-width: 1024px) {

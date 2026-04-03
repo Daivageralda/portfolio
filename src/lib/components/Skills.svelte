@@ -12,10 +12,10 @@
   import { reveal } from '$lib/actions/reveal';
 
   const skills = [
-    { name: 'SvelteKit', icon: Globe, bg: '--color-acid' },
-    { name: 'JavaScript', icon: Code2, bg: '--color-ink', color: 'white' },
-    { name: 'PostCSS', icon: Layers, bg: '--color-chalk' },
-    { name: 'Vite', icon: Zap, bg: '--color-electric', color: 'white' }
+    { name: 'SvelteKit', icon: Globe, bg: '--accent', color: '#000' },
+    { name: 'JavaScript', icon: Code2, bg: '--fg', color: 'var(--bg)' },
+    { name: 'PostCSS', icon: Layers, bg: '--card-bg', color: 'var(--fg)' },
+    { name: 'Vite', icon: Zap, bg: '--primary', color: 'var(--primary-fg)' }
   ];
 
   const technologies = [
@@ -38,7 +38,7 @@
       class="card skill-card" 
       data-interactive 
       style:background-color="var({skill.bg})" 
-      style:color={skill.color || 'var(--color-ink)'}
+      style:color={skill.color}
       use:reveal={{ delay: 200 + i * 100 }}
     >
       <skill.icon size={32} />
@@ -70,12 +70,13 @@
   .title-card {
     grid-column: span 4;
     grid-row: span 2;
-    background-color: var(--color-rust);
-    color: var(--color-white);
+    background-color: var(--accent-alt);
+    color: var(--primary-fg);
     padding: 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   h2 {
@@ -99,6 +100,7 @@
     gap: 12px;
     padding: 24px;
     text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .skill-card span {
@@ -109,12 +111,13 @@
   /* Marquee Card */
   .marquee-card {
     grid-column: span 8;
-    background-color: var(--color-ink);
-    color: var(--color-white);
+    background-color: var(--fg);
+    color: var(--bg);
     padding: 24px 0;
     overflow: hidden;
     display: flex;
     align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   .marquee {
@@ -145,8 +148,9 @@
   }
 
   .divider {
-    color: var(--color-acid);
+    color: var(--accent);
     margin-left: 24px;
+    transition: color 0.3s ease;
   }
 
   @keyframes scroll {

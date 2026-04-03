@@ -1,24 +1,39 @@
 :root {
-  /* Color Palette */
-  --color-acid: #CAFF33;
-  --color-ink: #0D0D0D;
-  --color-chalk: #F5F0E8;
-  --color-electric: #1A1AFF;
-  --color-bone: #E8E0D0;
-  --color-rust: #FF3D2E;
-  --color-fog: #C8C4BC;
-  --color-white: #FFFFFF;
-
-  /* Shadow & Border Tokens */
-  --shadow-card: 4px 4px 0 var(--color-ink);
-  --shadow-card-hover: 8px 8px 0 var(--color-ink);
-  --border-card: 2px solid var(--color-ink);
-  --radius: 4px;
-
-  /* Font Tokens */
+  /* Common Tokens */
+  --radius: 0px; /* Neo-Brutalism often uses sharp corners */
+  --border-width: 2px;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --font-body: 'Inter', sans-serif;
+
+  /* Light Theme (Retro-Future Clay) */
+  --bg: #F9F7F2;
+  --fg: #1A1C1E;
+  --primary: #2D4739; /* Forest Green */
+  --primary-fg: #F9F7F2;
+  --accent: #D97706; /* Burnt Orange */
+  --accent-alt: #86198F; /* Deep Plum */
+  --card-bg: #FFFFFF;
+  --border-color: #1A1C1E;
+  --shadow-color: #1A1C1E;
+  
+  /* Shadow Tokens */
+  --shadow-card: 4px 4px 0 var(--shadow-color);
+  --shadow-card-hover: 8px 8px 0 var(--shadow-color);
+  --border-card: var(--border-width) solid var(--border-color);
+}
+
+:root.dark {
+  /* Dark Theme (Midnight Aurora) */
+  --bg: #0B0C10;
+  --fg: #F8FAFC;
+  --primary: #7C3AED; /* Vivid Violet */
+  --primary-fg: #F8FAFC;
+  --accent: #06B6D4; /* Electric Cyan */
+  --accent-alt: #F43F5E; /* Rose Pulse */
+  --card-bg: #161B22;
+  --border-color: #F8FAFC;
+  --shadow-color: #7C3AED; /* Colored shadow for dark mode glow */
 }
 
 /* Reset & Base */
@@ -29,11 +44,12 @@
 }
 
 body {
-  background-color: var(--color-chalk);
-  color: var(--color-ink);
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body);
   line-height: 1.5;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Bento Grid System */
@@ -64,11 +80,11 @@ body {
 
 /* Card Base */
 .card {
-  background-color: var(--color-white);
+  background-color: var(--card-bg);
   border: var(--border-card);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
-  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 0.3s ease, border-color 0.3s ease;
   overflow: hidden;
   position: relative;
 }
@@ -96,7 +112,7 @@ body {
   position: fixed;
   width: 12px;
   height: 12px;
-  background-color: var(--color-acid);
+  background-color: var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
